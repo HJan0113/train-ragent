@@ -1,20 +1,3 @@
-/*
- * Licensed to the Apache Software Foundation (ASF) under one or more
- * contributor license agreements.  See the NOTICE file distributed with
- * this work for additional information regarding copyright ownership.
- * The ASF licenses this file to You under the Apache License, Version 2.0
- * (the "License"); you may not use this file except in compliance with
- * the License.  You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.nageoffer.ai.ragent.core.chunk.strategy;
 
 import cn.hutool.core.util.IdUtil;
@@ -66,7 +49,7 @@ public class StructureAwareTextChunker implements ChunkingStrategy {
         int effectiveMin = opts.minChars();
         int effectiveOverlap = opts.overlapChars();
 
-        // 1) 扫描成“块”（记录原文的 start/end 下标，确保输出 substring 完全等于原文）
+        // 1) 扫描成“结构块{ HEADING, CODE, ATOMIC, PARA }”（记录原文的 start/end 下标，确保输出 substring 完全等于原文）
         List<Block> blocks = segmentToBlocks(text);
 
         if (blocks.isEmpty()) {
@@ -79,7 +62,7 @@ public class StructureAwareTextChunker implements ChunkingStrategy {
         }
 
         // 2) 依据 min/target/max 打包成 chunk（只在块边界切分）
-        List<int[]> ranges = packBlocksToChunks(blocks, text.length(), effectiveMin, effectiveTarget, effectiveMax);
+        List<int[]> ranges = packBlocksToChunks(blocks, effectiveMin, effectiveTarget, effectiveMax);
 
         // 3)（可选）加入重叠：为保持“只在块边界切分”，这里不在中间加重叠，若开启 overlap，仅复制“上一 chunk 的尾部全文子串”到下一 chunk 的开头
         List<VectorChunk> out = materialize(text, ranges, effectiveOverlap);
@@ -221,8 +204,11 @@ public class StructureAwareTextChunker implements ChunkingStrategy {
     }
 
     // ----------- 2) 打包成 chunk（仅在块边界切） -----------
-    private List<int[]> packBlocksToChunks(List<Block> blocks, int textLen, int min, int target, int max) {
+    private List<int[]> packBlocksToChunks(List<Block> blocks, int min, int target, int max) {
         List<int[]> ranges = new ArrayList<>();
+        int effectiveTarget = Math.max(1, target);
+        int effectiveMax = Math.max(effectiveTarget, max);
+        int effectiveMin = Math.max(0, Math.min(min, effectiveTarget));
         int i = 0;
         while (i < blocks.size()) {
             int chunkStart = blocks.get(i).start;
@@ -234,18 +220,32 @@ public class StructureAwareTextChunker implements ChunkingStrategy {
                 Block b = blocks.get(j);
                 int afterAdd = (b.end - chunkStart); // 等同于 size + nextSize + 中间空白（已包含）
 
-                if (afterAdd <= max) {
-                    // 还能加
+                if (afterAdd > effectiveMax) {
+                    break;
+                }
+                if (afterAdd <= effectiveTarget) {
+                    chunkEnd = b.end;
+                    size = afterAdd;
+                    j++;
+                    continue;
+                }
+                if (size < effectiveMin) {
+                    chunkEnd = b.end;
+                    size = afterAdd;
+                    j++;
+                    continue;
+                }
+                if (size >= effectiveTarget) {
+                    break;
+                }
+
+                int beforeDistance = effectiveTarget - size;
+                int afterDistance = afterAdd - effectiveTarget;
+                if (afterDistance <= beforeDistance) {
                     chunkEnd = b.end;
                     size = afterAdd;
                     j++;
                 } else {
-                    // 超过 max：若当前 size < min，则“忍一次超限”，把这个块也吸进去（保证不要太小）
-                    if (size < min) {
-                        chunkEnd = b.end;
-                        size = afterAdd;
-                        j++;
-                    }
                     break;
                 }
             }
@@ -254,12 +254,12 @@ public class StructureAwareTextChunker implements ChunkingStrategy {
             i = j;
         }
 
-        // 若最后一个 chunk 明显过小，尝试与前一个合并（仍不跨越 max 过多）
+        // 若最后一个 chunk 明显过小，尝试与前一个合并，但不突破硬上限。
         if (ranges.size() >= 2) {
             int[] last = ranges.get(ranges.size() - 1);
-            if (last[1] - last[0] < Math.min(min, target / 2)) {
+            if (last[1] - last[0] < Math.min(effectiveMin, effectiveTarget / 2)) {
                 int[] prev = ranges.get(ranges.size() - 2);
-                if (last[1] - prev[0] <= max * 2) { // 放宽一下，尽量合并到可接受大小
+                if (last[1] - prev[0] <= effectiveMax) {
                     prev[1] = last[1];
                     ranges.remove(ranges.size() - 1);
                 }

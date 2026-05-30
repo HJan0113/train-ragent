@@ -27,12 +27,12 @@ export interface KnowledgeDocument {
   processMode?: string | null;
   chunkStrategy?: string | null;
   chunkConfig?: string | null;
-  pipelineId?: string | number | null;
   status?: string | null;
   createdBy?: string | null;
   updatedBy?: string | null;
   createTime?: string | null;
   updateTime?: string | null;
+  chunksEdited?: boolean | null;
 }
 
 export interface KnowledgeChunk {
@@ -62,8 +62,6 @@ export interface KnowledgeDocumentChunkLog {
   status: string;
   processMode?: string | null;
   chunkStrategy?: string | null;
-  pipelineId?: string | null;
-  pipelineName?: string | null;
   extractDuration?: number | null;
   chunkDuration?: number | null;
   embedDuration?: number | null;
@@ -103,10 +101,9 @@ export interface KnowledgeDocumentUploadPayload {
   sourceLocation?: string | null;
   scheduleEnabled?: boolean;
   scheduleCron?: string | null;
-  processMode?: "chunk" | "pipeline";
+  processMode?: "chunk";
   chunkStrategy?: string;
   chunkConfig?: string | null;
-  pipelineId?: string | null;
 }
 
 export interface KnowledgeChunkPageParams {
@@ -119,7 +116,7 @@ export interface KnowledgeChunkPageParams {
 export interface ChunkStrategyOption {
   value: string;
   label: string;
-  defaultConfig: Record<string, number>;
+  defaultConfig: Record<string, unknown>;
 }
 
 export const getChunkStrategies = async (): Promise<ChunkStrategyOption[]> => {
@@ -225,9 +222,6 @@ export const uploadDocument = async (
   if (payload.chunkConfig) {
     formData.append("chunkConfig", payload.chunkConfig);
   }
-  if (payload.pipelineId) {
-    formData.append("pipelineId", payload.pipelineId);
-  }
   return api.post<KnowledgeDocument, KnowledgeDocument>(`/knowledge-base/${kbId}/docs/upload`, formData, {
     headers: {
       "Content-Type": "multipart/form-data"
@@ -244,7 +238,6 @@ export const updateDocument = async (docId: string, data: {
   processMode?: string;
   chunkStrategy?: string;
   chunkConfig?: string;
-  pipelineId?: string;
   sourceLocation?: string;
   scheduleEnabled?: number;
   scheduleCron?: string;
@@ -326,6 +319,10 @@ export const batchToggleChunks = async (
     { chunkIds },
     { params: { value: enabled } }
   );
+};
+
+export const previewDocument = async (docId: string): Promise<string> => {
+  return api.get<unknown, string>(`/knowledge-base/docs/${docId}/preview`);
 };
 
 // 文档分块日志管理

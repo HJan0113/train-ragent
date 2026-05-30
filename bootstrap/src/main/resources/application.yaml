@@ -57,8 +57,8 @@ rag:
   rate-limit:
     global:
       enabled: true
-      max-concurrent: 1
-      max-wait-seconds: 3
+      max-concurrent: 10
+      max-wait-seconds: 15
       lease-seconds: 30
       poll-interval-ms: 200
 
@@ -120,6 +120,28 @@ ai:
       endpoints:
         chat: /v1/chat/completions
         embedding: /v1/embeddings
+    spring-ai-bailian:
+      url: https://dashscope.aliyuncs.com
+      api-key: ${BAILIAN_API_KEY:}
+      endpoints:
+        chat: /compatible-mode/v1/chat/completions
+    spring-ai-siliconflow:
+      url: https://api.siliconflow.cn
+      api-key: ${SILICONFLOW_API_KEY:}
+      endpoints:
+        chat: /v1/chat/completions
+        embedding: /v1/embeddings
+    spring-ai-ollama:
+      url: http://localhost:11434
+      endpoints:
+        chat: /api/chat
+        embedding: /api/embed
+
+  spring-ai:
+    chat:
+      enabled: true
+    embedding:
+      enabled: true
 
   selection:
     failure-threshold: 2
@@ -129,8 +151,8 @@ ai:
     message-chunk-size: 1
 
   chat:
-    default-model: qwen3-max
-    deep-thinking-model: qwen3-max
+    default-model: spring-ai-qwen3-max
+    deep-thinking-model: spring-ai-qwen3-max
     candidates:
       - id: qwen-plus
         provider: bailian
@@ -150,9 +172,31 @@ ai:
         provider: ollama
         model: qwen3:8b-fp16
         priority: 2
+      - id: spring-ai-qwen-plus
+        provider: spring-ai-bailian
+        model: qwen-plus-latest
+        enabled: false
+        priority: 50
+      - id: spring-ai-qwen3-max
+        provider: spring-ai-bailian
+        model: qwen3-max
+        supports-thinking: true
+        enabled: true
+        priority: 51
+      - id: spring-ai-glm-4.7
+        provider: spring-ai-siliconflow
+        model: Pro/zai-org/GLM-4.7
+        supports-thinking: true
+        enabled: false
+        priority: 52
+      - id: spring-ai-ollama-chat
+        provider: spring-ai-ollama
+        model: qwen3:8b-fp16
+        enabled: false
+        priority: 53
 
   embedding:
-    default-model: qwen-emb-8b
+    default-model: spring-ai-qwen-emb-8b
     candidates:
       - id: qwen-emb-8b
         provider: siliconflow
@@ -164,6 +208,18 @@ ai:
         model: qwen3-embedding:8b-fp16
         dimension: ${rag.default.dimension}
         priority: 2
+      - id: spring-ai-qwen-emb-8b
+        provider: spring-ai-siliconflow
+        model: Qwen/Qwen3-Embedding-8B
+        dimension: ${rag.default.dimension}
+        enabled: true
+        priority: 50
+      - id: spring-ai-ollama-embedding
+        provider: spring-ai-ollama
+        model: qwen3-embedding:8b-fp16
+        dimension: ${rag.default.dimension}
+        enabled: true
+        priority: 51
 
   rerank:
     default-model: qwen3-rerank
@@ -193,3 +249,5 @@ sa-token:
 
 app:
   demo-mode: false
+  eval:
+    enabled: true

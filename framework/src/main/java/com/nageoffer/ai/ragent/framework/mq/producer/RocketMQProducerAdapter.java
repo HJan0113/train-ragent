@@ -1,20 +1,3 @@
-/*
- * Licensed to the Apache Software Foundation (ASF) under one or more
- * contributor license agreements.  See the NOTICE file distributed with
- * this work for additional information regarding copyright ownership.
- * The ASF licenses this file to You under the Apache License, Version 2.0
- * (the "License"); you may not use this file except in compliance with
- * the License.  You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.nageoffer.ai.ragent.framework.mq.producer;
 
 import cn.hutool.core.util.StrUtil;
@@ -62,12 +45,21 @@ public class RocketMQProducerAdapter implements MessageQueueProducer {
         return sendResult;
     }
 
+    /**
+     * 发送事务消息
+     * @param topic            目标 topic
+     * @param keys             业务 key
+     * @param bizDesc          业务描述
+     * @param body             业务载荷
+     * @param localTransaction 本地事务逻辑，在 half 消息发送成功后执行；抛异常则回滚消息
+     */
     @Override
     public void sendInTransaction(String topic, String keys, String bizDesc, Object body,
                                   Consumer<Object> localTransaction) {
         keys = StrUtil.isEmpty(keys) ? UUID.randomUUID().toString() : keys;
         String txId = UUID.randomUUID().toString();
 
+        // 注册事务回调方法
         transactionListener.registerLocalTransaction(txId, localTransaction);
 
         Message<MessageWrapper<Object>> message = MessageBuilder
@@ -79,6 +71,7 @@ public class RocketMQProducerAdapter implements MessageQueueProducer {
 
         TransactionSendResult sendResult;
         try {
+            // 发送 half message，然后执行回调方法，根据结果进行消费/回滚
             sendResult = rocketMQTemplate.sendMessageInTransaction(topic, message, null);
         } catch (Throwable ex) {
             log.error("[生产者] {} - 事务消息发送失败，topic: {}, keys: {}", bizDesc, topic, keys, ex);
