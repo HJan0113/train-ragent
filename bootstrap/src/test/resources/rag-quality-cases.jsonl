@@ -1,0 +1,110 @@
+{"id":"train_lab_deploy-001","question":"Docker 部署 Java 程序前，Maven 项目应该先执行什么命令生成可运行 JAR 包？","referenceDocIds":["实验指导-Docker部署Java程序"],"expectedIntentLeafIds":["train_lab_deploy"]}
+{"id":"train_lab_deploy-002","question":"Dockerfile 应该放在 Java 项目的哪个目录，为什么要和 pom.xml 或 build.gradle 同级？","referenceDocIds":["实验指导-Docker部署Java程序"],"expectedIntentLeafIds":["train_lab_deploy"]}
+{"id":"train_lab_deploy-003","question":"运行 start.sh 后页面打不开，应该怎样检查 Java 进程、监听端口和 logs/app.log 定位启动失败？","referenceDocIds":["实验指导-Linux服务部署与日志排查"],"expectedIntentLeafIds":["train_lab_deploy"]}
+{"id":"train_lab_deploy-004","question":"docker run 后容器马上退出，我应该先用哪些命令查看退出状态和启动日志？","referenceDocIds":["实验指导-Docker部署Java程序"],"expectedIntentLeafIds":["train_lab_deploy"]}
+{"id":"train_lab_deploy-005","question":"使用 Docker Compose 部署 Java 服务时，compose.yaml 里 healthcheck 和 restart 应该怎么配置？","referenceDocIds":["实验指导-Docker部署Java程序"],"expectedIntentLeafIds":["train_lab_deploy"]}
+{"id":"train_lab_deploy-006","question":"Docker 部署实验中，APP_PROFILE、JAVA_OPTS 和日志目录挂载分别有什么作用？","referenceDocIds":["实验指导-Docker部署Java程序"],"expectedIntentLeafIds":["train_lab_deploy"]}
+{"id":"train_lab_deploy-007","question":"Linux 服务部署实验里执行 start.sh 提示 Permission denied，应该怎么处理并在报告里说明什么？","referenceDocIds":["实验指导-Linux服务部署与日志排查"],"expectedIntentLeafIds":["train_lab_deploy"]}
+{"id":"train_lab_deploy-008","question":"Linux 服务部署实验启动前，如何用 ss -lntp 检查 8080 端口占用，并根据进程确认是否停止旧服务？","referenceDocIds":["实验指导-Linux服务部署与日志排查"],"expectedIntentLeafIds":["train_lab_deploy"]}
+{"id":"train_lab_deploy-009","question":"Linux 服务部署实验中，Java 进程存在且本机 curl 成功但外部访问失败时，怎样检查监听地址是否为 0.0.0.0？","referenceDocIds":["实验指导-Linux服务部署与日志排查"],"expectedIntentLeafIds":["train_lab_deploy"]}
+{"id":"train_lab_deploy-010","question":"Docker 部署 Java 程序实验最终应提交哪些 docker ps、docker logs、curl 健康检查和端口映射截图？","referenceDocIds":["实验指导-Docker部署Java程序"],"expectedIntentLeafIds":["train_lab_deploy"]}
+{"id":"train_lab_sql-001","question":"数据库建模与 SQL 实训中，课程、学生、实验任务和提交记录这几张表应该怎样表达业务关系？","referenceDocIds":["实验指导-数据库建模与SQL实训"],"expectedIntentLeafIds":["train_lab_sql"]}
+{"id":"train_lab_sql-002","question":"course_code 和 student_no 为什么建议设置唯一约束？","referenceDocIds":["实验指导-数据库建模与SQL实训"],"expectedIntentLeafIds":["train_lab_sql"]}
+{"id":"train_lab_sql-003","question":"lab_task.course_id、lab_submission.task_id 和 student_id 应该体现什么关联关系？","referenceDocIds":["实验指导-数据库建模与SQL实训"],"expectedIntentLeafIds":["train_lab_sql"]}
+{"id":"train_lab_sql-004","question":"SQL 实训要求至少插入多少门课程、多少名学生、多少个实验任务和多少条提交记录？","referenceDocIds":["实验指导-数据库建模与SQL实训"],"expectedIntentLeafIds":["train_lab_sql"]}
+{"id":"train_lab_sql-005","question":"怎样写 SQL 查询某门课程下的全部实验任务？","referenceDocIds":["实验指导-数据库建模与SQL实训"],"expectedIntentLeafIds":["train_lab_sql"]}
+{"id":"train_lab_sql-006","question":"统计每个实验任务已提交人数时，报告中应该如何解释查询结果？","referenceDocIds":["实验指导-数据库建模与SQL实训"],"expectedIntentLeafIds":["train_lab_sql"]}
+{"id":"train_lab_sql-007","question":"查询逾期提交记录时应该关注 lab_submission 里的哪些字段？","referenceDocIds":["实验指导-数据库建模与SQL实训"],"expectedIntentLeafIds":["train_lab_sql"]}
+{"id":"train_lab_sql-008","question":"SQL 报 Unknown column 时，应该先用什么命令确认真实字段名？","referenceDocIds":["实验指导-数据库建模与SQL实训"],"expectedIntentLeafIds":["train_lab_sql"]}
+{"id":"train_lab_sql-009","question":"插入提交记录时报 Cannot add or update a child row，一般是什么外键问题？","referenceDocIds":["实验指导-数据库建模与SQL实训"],"expectedIntentLeafIds":["train_lab_sql"]}
+{"id":"train_lab_sql-010","question":"数据库 SQL 实训最终要提交哪些 SQL、截图和模型说明？","referenceDocIds":["实验指导-数据库建模与SQL实训"],"expectedIntentLeafIds":["train_lab_sql"]}
+{"id":"train_lab_backend_sse-001","question":"train-ragent 后端默认基础地址和上下文路径是什么？","referenceDocIds":["实验指导-后端接口联调与SSE流式问答"],"expectedIntentLeafIds":["train_lab_backend_sse"]}
+{"id":"train_lab_backend_sse-002","question":"SSE 流式问答接口使用什么方法和路径，question、conversationId、deepThinking 分别怎么传？","referenceDocIds":["实验指导-后端接口联调与SSE流式问答"],"expectedIntentLeafIds":["train_lab_backend_sse"]}
+{"id":"train_lab_backend_sse-003","question":"用 curl 测试流式问答时为什么要加 -N，如果后端需要登录态还要带什么请求头？","referenceDocIds":["实验指导-后端接口联调与SSE流式问答"],"expectedIntentLeafIds":["train_lab_backend_sse"]}
+{"id":"train_lab_backend_sse-004","question":"前端接入 SSE 问答时，Network 面板应该确认什么连接类型？","referenceDocIds":["实验指导-后端接口联调与SSE流式问答"],"expectedIntentLeafIds":["train_lab_backend_sse"]}
+{"id":"train_lab_backend_sse-005","question":"用户发现问题问错或回答过长时，停止生成接口路径是什么，需要哪个 taskId 参数？","referenceDocIds":["实验指导-后端接口联调与SSE流式问答"],"expectedIntentLeafIds":["train_lab_backend_sse"]}
+{"id":"train_lab_backend_sse-006","question":"查询当前用户会话列表和某个会话消息分别对应哪些接口？","referenceDocIds":["实验指导-后端接口联调与SSE流式问答"],"expectedIntentLeafIds":["train_lab_backend_sse"]}
+{"id":"train_lab_backend_sse-007","question":"联调时接口返回 404，应该优先检查哪些路径、端口或服务状态？","referenceDocIds":["实验指导-后端接口联调与SSE流式问答"],"expectedIntentLeafIds":["train_lab_backend_sse"]}
+{"id":"train_lab_backend_sse-008","question":"SSE 一直没有增量输出，curl、代理网关、模型首包和限流分别可能有什么影响？","referenceDocIds":["实验指导-后端接口联调与SSE流式问答"],"expectedIntentLeafIds":["train_lab_backend_sse"]}
+{"id":"train_lab_backend_sse-009","question":"智能问答回答和课程资料无关时，应检查知识库、课程上下文和意图树哪些环节？","referenceDocIds":["实验指导-后端接口联调与SSE流式问答"],"expectedIntentLeafIds":["train_lab_backend_sse"]}
+{"id":"train_lab_backend_sse-010","question":"后端接口联调实验需要提交哪些截图、请求示例和错误排查过程？","referenceDocIds":["实验指导-后端接口联调与SSE流式问答"],"expectedIntentLeafIds":["train_lab_backend_sse"]}
+{"id":"train_lab_kb_markdown-001","question":"为什么课程资料入库推荐改写成 Markdown，而不是直接把 PPT、Word 或 PDF 混在一起？","referenceDocIds":["实验指导-课程资料Markdown编写与分块优化"],"expectedIntentLeafIds":["train_lab_kb_markdown"]}
+{"id":"train_lab_kb_markdown-002","question":"知识库文档为什么建议一个文档只解决一类问题？","referenceDocIds":["实验指导-课程资料Markdown编写与分块优化"],"expectedIntentLeafIds":["train_lab_kb_markdown"]}
+{"id":"train_lab_kb_markdown-003","question":"编写课程资料 Markdown 时，为什么标题要写清具体对象、错误现象和处理动作，而不是只写问题处理？","referenceDocIds":["实验指导-课程资料Markdown编写与分块优化"],"expectedIntentLeafIds":["train_lab_kb_markdown"]}
+{"id":"train_lab_kb_markdown-004","question":"编写实验步骤时，为什么要把命令和执行后的判断放在同一个小节里？","referenceDocIds":["实验指导-课程资料Markdown编写与分块优化"],"expectedIntentLeafIds":["train_lab_kb_markdown"]}
+{"id":"train_lab_kb_markdown-005","question":"FAQ 推荐按现象、可能原因、处理步骤、验收标准组织，这四部分分别解决什么问题？","referenceDocIds":["实验指导-课程资料Markdown编写与分块优化"],"expectedIntentLeafIds":["train_lab_kb_markdown"]}
+{"id":"train_lab_kb_markdown-006","question":"评分标准、参数说明和提交物要求为什么适合用 Markdown 表格？","referenceDocIds":["实验指导-课程资料Markdown编写与分块优化"],"expectedIntentLeafIds":["train_lab_kb_markdown"]}
+{"id":"train_lab_kb_markdown-007","question":"命令、配置文件和日志片段在 Markdown 里应该怎样使用代码块，日志能不能贴几百行？","referenceDocIds":["实验指导-课程资料Markdown编写与分块优化"],"expectedIntentLeafIds":["train_lab_kb_markdown"]}
+{"id":"train_lab_kb_markdown-008","question":"知识库里只放截图不写文字说明，会对问答有什么影响？","referenceDocIds":["实验指导-课程资料Markdown编写与分块优化"],"expectedIntentLeafIds":["train_lab_kb_markdown"]}
+{"id":"train_lab_kb_markdown-009","question":"回答缺少后半段步骤时，通常应该从段落长度、标题和关键命令位置怎么优化分块？","referenceDocIds":["实验指导-课程资料Markdown编写与分块优化"],"expectedIntentLeafIds":["train_lab_kb_markdown"]}
+{"id":"train_lab_kb_markdown-010","question":"FAQ 命中率低时，为什么要补充学生常问的口语表达和同义问法？","referenceDocIds":["实验指导-课程资料Markdown编写与分块优化"],"expectedIntentLeafIds":["train_lab_kb_markdown"]}
+{"id":"train_manual_student_env-001","question":"学生登录实训平台后，进入课程详情页应该查看哪些实验任务、截止时间和指导书信息？","referenceDocIds":["操作手册-学生云端实训环境使用"],"expectedIntentLeafIds":["train_manual_student_env"]}
+{"id":"train_manual_student_env-002","question":"点击创建环境或启动环境后，一般需要等待多久，为什么不要重复点击创建按钮？","referenceDocIds":["操作手册-学生云端实训环境使用"],"expectedIntentLeafIds":["train_manual_student_env"]}
+{"id":"train_manual_student_env-003","question":"环境状态为运行中后，进入在线终端建议先执行 whoami、pwd、ls -la 是为了确认什么？","referenceDocIds":["操作手册-学生云端实训环境使用"],"expectedIntentLeafIds":["train_manual_student_env"]}
+{"id":"train_manual_student_env-004","question":"上传代码或压缩包后，应该在终端里怎么确认文件位置？","referenceDocIds":["操作手册-学生云端实训环境使用"],"expectedIntentLeafIds":["train_manual_student_env"]}
+{"id":"train_manual_student_env-005","question":"在学生云端实训环境中操作时，建议怎样把终端命令输出、页面截图和配置文件保存到个人实验目录？","referenceDocIds":["操作手册-学生云端实训环境使用"],"expectedIntentLeafIds":["train_manual_student_env"]}
+{"id":"train_manual_student_env-006","question":"提交实验前应该检查文件完整性、命名、报告内容、截图和截止时间哪些事项？","referenceDocIds":["操作手册-学生云端实训环境使用"],"expectedIntentLeafIds":["train_manual_student_env"]}
+{"id":"train_manual_student_env-007","question":"释放或停止实训环境前，为什么必须确认重要文件已经提交或下载？","referenceDocIds":["操作手册-学生云端实训环境使用"],"expectedIntentLeafIds":["train_manual_student_env"]}
+{"id":"train_manual_student_env-008","question":"看不到在线终端时，可能是环境状态、浏览器弹窗、账号权限或创建失败中的哪些原因？","referenceDocIds":["操作手册-学生云端实训环境使用"],"expectedIntentLeafIds":["train_manual_student_env"]}
+{"id":"train_manual_student_env-009","question":"文件上传后找不到，应该用什么 find 命令查找，文件名为什么建议改成英文数字下划线？","referenceDocIds":["操作手册-学生云端实训环境使用"],"expectedIntentLeafIds":["train_manual_student_env"]}
+{"id":"train_manual_student_env-010","question":"在学生实训平台提交入口发现附件选错且截止时间未到时，应该如何重新提交并确认最新提交记录？","referenceDocIds":["操作手册-学生云端实训环境使用"],"expectedIntentLeafIds":["train_manual_student_env"]}
+{"id":"train_manual_teacher_kb-001","question":"教师准备课程知识库资料时，课程方案、实验指导书、操作手册、FAQ 和评分规范分别属于哪些资料类型？","referenceDocIds":["操作手册-教师知识库与实验任务维护"],"expectedIntentLeafIds":["train_manual_teacher_kb"]}
+{"id":"train_manual_teacher_kb-002","question":"新建课程知识库时，名称为什么建议包含学期、课程名、班级或方向？","referenceDocIds":["操作手册-教师知识库与实验任务维护"],"expectedIntentLeafIds":["train_manual_teacher_kb"]}
+{"id":"train_manual_teacher_kb-003","question":"上传文档前，教师应检查标题、实验步骤、提交要求、过期账号和敏感信息哪些内容？","referenceDocIds":["操作手册-教师知识库与实验任务维护"],"expectedIntentLeafIds":["train_manual_teacher_kb"]}
+{"id":"train_manual_teacher_kb-004","question":"文档上传后会经过解析、切分、向量化和索引构建，教师应该在哪些状态上做检查？","referenceDocIds":["操作手册-教师知识库与实验任务维护"],"expectedIntentLeafIds":["train_manual_teacher_kb"]}
+{"id":"train_manual_teacher_kb-005","question":"入库完成后，为什么要检查文档是否成功、分块数量是否异常和随机分块是否乱码？","referenceDocIds":["操作手册-教师知识库与实验任务维护"],"expectedIntentLeafIds":["train_manual_teacher_kb"]}
+{"id":"train_manual_teacher_kb-006","question":"教师用自然语言问题验收知识库时，回答没有引用课程资料应该检查哪些绑定和入库问题？","referenceDocIds":["操作手册-教师知识库与实验任务维护"],"expectedIntentLeafIds":["train_manual_teacher_kb"]}
+{"id":"train_manual_teacher_kb-007","question":"维护实验任务时，实验名称、目标、前置知识、环境规格、提交物和评分标准为什么要和知识库保持一致？","referenceDocIds":["操作手册-教师知识库与实验任务维护"],"expectedIntentLeafIds":["train_manual_teacher_kb"]}
+{"id":"train_manual_teacher_kb-008","question":"当实验步骤、镜像版本、端口规则或评分标准变化时，教师需要同步更新哪些位置？","referenceDocIds":["操作手册-教师知识库与实验任务维护"],"expectedIntentLeafIds":["train_manual_teacher_kb"]}
+{"id":"train_manual_teacher_kb-009","question":"教师为什么不要上传学生个人隐私、真实生产密钥或不同课程无关资料？","referenceDocIds":["操作手册-教师知识库与实验任务维护"],"expectedIntentLeafIds":["train_manual_teacher_kb"]}
+{"id":"train_manual_teacher_kb-010","question":"高频学生问题应该如何沉淀为 FAQ 文档，学期结束后知识库应该怎样处理？","referenceDocIds":["操作手册-教师知识库与实验任务维护"],"expectedIntentLeafIds":["train_manual_teacher_kb"]}
+{"id":"train_manual_parent_integration-001","question":"父系统和 train-ragent 在课程、班级、实验任务、知识库检索和智能问答上的职责边界是什么？","referenceDocIds":["操作手册-父系统智能助手接入与课程绑定"],"expectedIntentLeafIds":["train_manual_parent_integration"]}
+{"id":"train_manual_parent_integration-002","question":"父系统可以在哪些页面提供智能助手入口，课程详情页、实验任务页和云端环境页分别适合回答什么问题？","referenceDocIds":["操作手册-父系统智能助手接入与课程绑定"],"expectedIntentLeafIds":["train_manual_parent_integration"]}
+{"id":"train_manual_parent_integration-003","question":"课程绑定推荐使用课程知识库、入口上下文和意图树三层方式，各自起什么作用？","referenceDocIds":["操作手册-父系统智能助手接入与课程绑定"],"expectedIntentLeafIds":["train_manual_parent_integration"]}
+{"id":"train_manual_parent_integration-004","question":"父系统创建课程知识库时，为什么知识库命名要带学期、课程、班级或方向？","referenceDocIds":["操作手册-父系统智能助手接入与课程绑定"],"expectedIntentLeafIds":["train_manual_parent_integration"]}
+{"id":"train_manual_parent_integration-005","question":"从课程页进入智能助手时，父系统应尽量传递当前课程、实验任务、步骤编号、班级和维护人哪些上下文？","referenceDocIds":["操作手册-父系统智能助手接入与课程绑定"],"expectedIntentLeafIds":["train_manual_parent_integration"]}
+{"id":"train_manual_parent_integration-006","question":"父系统接入智能助手时，为什么意图树要把课程上下文组织到具体叶子，例如 Web 服务部署、SQL 查询或实验报告？","referenceDocIds":["操作手册-父系统智能助手接入与课程绑定"],"expectedIntentLeafIds":["train_manual_parent_integration"]}
+{"id":"train_manual_parent_integration-007","question":"父系统接入问答接口时，默认后端地址、SSE 问答路径、conversationId 和 deepThinking 应该如何理解？","referenceDocIds":["操作手册-父系统智能助手接入与课程绑定"],"expectedIntentLeafIds":["train_manual_parent_integration"]}
+{"id":"train_manual_parent_integration-008","question":"生产环境为什么不建议让学生直接访问 train-ragent 后端裸接口，Authorization 应该怎样接入？","referenceDocIds":["操作手册-父系统智能助手接入与课程绑定"],"expectedIntentLeafIds":["train_manual_parent_integration"]}
+{"id":"train_manual_parent_integration-009","question":"父系统前端嵌入智能助手时，新页面、侧边栏、弹窗和管理台跳转分别适合什么场景？","referenceDocIds":["操作手册-父系统智能助手接入与课程绑定"],"expectedIntentLeafIds":["train_manual_parent_integration"]}
+{"id":"train_manual_parent_integration-010","question":"接入验收时，登录态、课程入口、知识库、问答效果、流式输出、停止生成、Trace 和安全分别要达到什么标准？","referenceDocIds":["操作手册-父系统智能助手接入与课程绑定"],"expectedIntentLeafIds":["train_manual_parent_integration"]}
+{"id":"train_manual_platform_faq-001","question":"点击创建环境后一直显示创建中，应该先等待多久，仍无变化要记录哪些信息给教师或助教？","referenceDocIds":["常见问题-实训平台故障排查"],"expectedIntentLeafIds":["train_manual_platform_faq"]}
+{"id":"train_manual_platform_faq-002","question":"环境创建失败时，资源不足、镜像不可用、网络异常和账号权限不足分别可能意味着什么？","referenceDocIds":["常见问题-实训平台故障排查"],"expectedIntentLeafIds":["train_manual_platform_faq"]}
+{"id":"train_manual_platform_faq-003","question":"实验环境过期了，如果实验仍在开放时间内可以先尝试什么操作？","referenceDocIds":["常见问题-实训平台故障排查"],"expectedIntentLeafIds":["train_manual_platform_faq"]}
+{"id":"train_manual_platform_faq-004","question":"在线终端打不开时，应该检查浏览器弹窗、环境运行状态和账号权限哪些方面？","referenceDocIds":["常见问题-实训平台故障排查"],"expectedIntentLeafIds":["train_manual_platform_faq"]}
+{"id":"train_manual_platform_faq-005","question":"命令提示 command not found 时，应该先检查拼写还是随意安装软件包？","referenceDocIds":["常见问题-实训平台故障排查"],"expectedIntentLeafIds":["train_manual_platform_faq"]}
+{"id":"train_manual_platform_faq-006","question":"Permission denied 可能由哪些文件权限、脚本权限或目录写入权限问题导致？","referenceDocIds":["常见问题-实训平台故障排查"],"expectedIntentLeafIds":["train_manual_platform_faq"]}
+{"id":"train_manual_platform_faq-007","question":"服务启动后浏览器访问失败，按顺序应该检查进程、端口监听、绑定地址、端口开放和访问地址哪些项？","referenceDocIds":["常见问题-实训平台故障排查"],"expectedIntentLeafIds":["train_manual_platform_faq"]}
+{"id":"train_manual_platform_faq-008","question":"日志里出现 Address already in use，应该用什么命令查端口占用，为什么不能停止不认识的系统服务？","referenceDocIds":["常见问题-实训平台故障排查"],"expectedIntentLeafIds":["train_manual_platform_faq"]}
+{"id":"train_manual_platform_faq-009","question":"平台外部访问地址打不开但终端 curl 本机成功时，应该记录哪些访问地址、端口开放和环境状态信息？","referenceDocIds":["常见问题-实训平台故障排查"],"expectedIntentLeafIds":["train_manual_platform_faq"]}
+{"id":"train_manual_platform_faq-010","question":"环境创建失败、终端打不开或平台端口入口异常时，反馈给教师或助教应包含哪些截图和时间信息？","referenceDocIds":["常见问题-实训平台故障排查"],"expectedIntentLeafIds":["train_manual_platform_faq"]}
+{"id":"train_notice_assistant_usage-001","question":"智能助手在实训课堂中主要用于辅助查询哪些课程资料和排查问题？","referenceDocIds":["课程公告-智能助手使用边界与提问规范"],"expectedIntentLeafIds":["train_notice_assistant_usage"]}
+{"id":"train_notice_assistant_usage-002","question":"智能助手不适合代写完整实验报告、完整作业代码或判断最终成绩，原因是什么？","referenceDocIds":["课程公告-智能助手使用边界与提问规范"],"expectedIntentLeafIds":["train_notice_assistant_usage"]}
+{"id":"train_notice_assistant_usage-003","question":"向智能助手提问前，课程名称、实验名称、当前步骤、错误现象、已执行命令和日志关键行为什么都很重要？","referenceDocIds":["课程公告-智能助手使用边界与提问规范"],"expectedIntentLeafIds":["train_notice_assistant_usage"]}
+{"id":"train_notice_assistant_usage-004","question":"向智能助手提问排查实验问题时，应该怎样说明实验名称、错误现象、已尝试命令和希望获得的帮助？","referenceDocIds":["课程公告-智能助手使用边界与提问规范"],"expectedIntentLeafIds":["train_notice_assistant_usage"]}
+{"id":"train_notice_assistant_usage-005","question":"粘贴错误日志时应该保留哪些关键片段，为什么不要贴密码、Token、私有地址或个人隐私？","referenceDocIds":["课程公告-智能助手使用边界与提问规范"],"expectedIntentLeafIds":["train_notice_assistant_usage"]}
+{"id":"train_notice_assistant_usage-006","question":"执行智能助手给出的 Linux、Docker 或 SQL 命令前，为什么要确认当前路径、删除风险、权限变更和停止服务风险？","referenceDocIds":["课程公告-智能助手使用边界与提问规范"],"expectedIntentLeafIds":["train_notice_assistant_usage"]}
+{"id":"train_notice_assistant_usage-007","question":"课堂上可以用智能助手理解报错和排查步骤，但报告中引用建议时应该写明什么？","referenceDocIds":["课程公告-智能助手使用边界与提问规范"],"expectedIntentLeafIds":["train_notice_assistant_usage"]}
+{"id":"train_notice_assistant_usage-008","question":"智能助手回答和教师发布的课程资料或课堂说明不一致时，应以什么为准？","referenceDocIds":["课程公告-智能助手使用边界与提问规范"],"expectedIntentLeafIds":["train_notice_assistant_usage"]}
+{"id":"train_notice_assistant_usage-009","question":"云端环境无法创建、平台账号异常、提交入口关闭或成绩申诉这类问题为什么要联系教师或助教？","referenceDocIds":["课程公告-智能助手使用边界与提问规范"],"expectedIntentLeafIds":["train_notice_assistant_usage"]}
+{"id":"train_notice_assistant_usage-010","question":"日志太长时，应该怎样向智能助手说明错误发生时间、命令、服务名称和当前实验步骤？","referenceDocIds":["课程公告-智能助手使用边界与提问规范"],"expectedIntentLeafIds":["train_notice_assistant_usage"]}
+{"id":"train_notice_grading-001","question":"课程实训评分由环境准备、操作过程、结果验证、问题排查、实验报告和规范提交哪些部分组成，各自建议占比是多少？","referenceDocIds":["评分规范-课程实训报告与过程评价"],"expectedIntentLeafIds":["train_notice_grading"]}
+{"id":"train_notice_grading-002","question":"优秀实验报告需要包含实验目标、环境说明、关键步骤、命令输出、结果截图、问题排查和总结哪些内容？","referenceDocIds":["评分规范-课程实训报告与过程评价"],"expectedIntentLeafIds":["train_notice_grading"]}
+{"id":"train_notice_grading-003","question":"报告只是贴了主要步骤和结果，但问题分析较简单，通常属于什么评分档次？","referenceDocIds":["评分规范-课程实训报告与过程评价"],"expectedIntentLeafIds":["train_notice_grading"]}
+{"id":"train_notice_grading-004","question":"过程评价中，教师可以结合平台记录查看按时进入环境、多次重建环境和持续操作记录哪些情况？","referenceDocIds":["评分规范-课程实训报告与过程评价"],"expectedIntentLeafIds":["train_notice_grading"]}
+{"id":"train_notice_grading-005","question":"问题排查记录为什么要形成现象、证据、原因、解决、结果的闭环？","referenceDocIds":["评分规范-课程实训报告与过程评价"],"expectedIntentLeafIds":["train_notice_grading"]}
+{"id":"train_notice_grading-006","question":"只写我重启了一下就好了，为什么不能在问题排查部分获得较高分？","referenceDocIds":["评分规范-课程实训报告与过程评价"],"expectedIntentLeafIds":["train_notice_grading"]}
+{"id":"train_notice_grading-007","question":"截止后 24 小时内和 72 小时内补交，建议最高得分分别不超过多少？","referenceDocIds":["评分规范-课程实训报告与过程评价"],"expectedIntentLeafIds":["train_notice_grading"]}
+{"id":"train_notice_grading-008","question":"如果因为平台故障无法提交，学生应该提供哪些故障截图、时间和说明？","referenceDocIds":["评分规范-课程实训报告与过程评价"],"expectedIntentLeafIds":["train_notice_grading"]}
+{"id":"train_notice_grading-009","question":"多名学生提交完全相同报告、截图账号不一致或日志时间矛盾，可能触发什么诚信核查？","referenceDocIds":["评分规范-课程实训报告与过程评价"],"expectedIntentLeafIds":["train_notice_grading"]}
+{"id":"train_notice_grading-010","question":"平台过程记录在评分中起什么作用，能不能完全替代教师对实验内容的评价？","referenceDocIds":["评分规范-课程实训报告与过程评价"],"expectedIntentLeafIds":["train_notice_grading"]}
+{"id":"train_notice_submission_integrity-001","question":"能不能直接提交智能助手生成的整篇实验报告？","referenceDocIds":["提交纪律与诚信要求"],"expectedIntentLeafIds":["train_notice_submission_integrity"]}
+{"id":"train_notice_submission_integrity-002","question":"报告中参考了智能助手建议时，应该怎样写明自己实际执行和验证的过程？","referenceDocIds":["提交纪律与诚信要求"],"expectedIntentLeafIds":["train_notice_submission_integrity"]}
+{"id":"train_notice_submission_integrity-003","question":"多名学生提交完全相同的报告，会被视为哪类学术诚信异常？","referenceDocIds":["提交纪律与诚信要求"],"expectedIntentLeafIds":["train_notice_submission_integrity"]}
+{"id":"train_notice_submission_integrity-004","question":"截图账号和提交学生不一致，教师为什么需要先核实再按课程规定处理？","referenceDocIds":["提交纪律与诚信要求"],"expectedIntentLeafIds":["train_notice_submission_integrity"]}
+{"id":"train_notice_submission_integrity-005","question":"代码、SQL 或报告内容与实验要求无关时，可能影响哪类诚信和评分判断？","referenceDocIds":["提交纪律与诚信要求"],"expectedIntentLeafIds":["train_notice_submission_integrity"]}
+{"id":"train_notice_submission_integrity-006","question":"如果提交入口关闭或需要补交申请，为什么不应该让智能助手代替教师做最终处理？","referenceDocIds":["提交纪律与诚信要求"],"expectedIntentLeafIds":["train_notice_submission_integrity"]}
+{"id":"train_notice_submission_integrity-007","question":"智能助手能不能帮我绕过课程验收或自动检测？","referenceDocIds":["提交纪律与诚信要求"],"expectedIntentLeafIds":["train_notice_submission_integrity"]}
+{"id":"train_notice_submission_integrity-008","question":"独立完成实验操作和报告撰写，与参考课程资料和智能助手回答之间应该怎样区分？","referenceDocIds":["提交纪律与诚信要求"],"expectedIntentLeafIds":["train_notice_submission_integrity"]}
+{"id":"train_notice_submission_integrity-009","question":"报告缺少关键结果或文件无法打开，为什么可能被判为不合格？","referenceDocIds":["提交纪律与诚信要求"],"expectedIntentLeafIds":["train_notice_submission_integrity"]}
+{"id":"train_notice_submission_integrity-010","question":"涉及成绩争议、扣分申诉和特殊情况说明时，应该联系谁而不是依赖智能助手？","referenceDocIds":["提交纪律与诚信要求"],"expectedIntentLeafIds":["train_notice_submission_integrity"]}
