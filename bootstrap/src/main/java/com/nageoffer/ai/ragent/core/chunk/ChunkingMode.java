@@ -36,10 +36,10 @@ public enum ChunkingMode {
     STRUCTURE_AWARE("structure_aware", "语义感知（Markdown友好）", true) {
         @Override
         public ChunkingOptions createOptions(Map<String, Object> config) {
-            int targetChars = toInt(config, "targetChars", 1400);
+            int targetChars = toInt(config, "targetChars", 600);
             int overlapChars = toInt(config, "overlapChars", 0);
-            int maxChars = toInt(config, "maxChars", 1800);
-            int minChars = toInt(config, "minChars", 600);
+            int maxChars = toInt(config, "maxChars", 800);
+            int minChars = toInt(config, "minChars", 60);
             validateTextBoundaryOptions(targetChars, overlapChars, maxChars, minChars);
             return new TextBoundaryOptions(targetChars, overlapChars, maxChars, minChars);
         }

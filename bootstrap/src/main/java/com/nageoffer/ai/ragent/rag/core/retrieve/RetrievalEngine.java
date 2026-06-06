@@ -21,7 +21,6 @@ import io.modelcontextprotocol.spec.McpSchema.TextContent;
 import io.modelcontextprotocol.spec.McpSchema.Tool;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -62,35 +61,35 @@ public class RetrievalEngine {
         }
 
         int finalTopK = topK > 0 ? topK : searchProperties.getDefaultTopK();
-        // TODO       List<CompletableFuture<SubQuestionContext>> tasks = subIntents.stream()
-        //                .map(si -> CompletableFuture.supplyAsync(
-        //                        () -> {
-        //                            try {
-        //                                return buildSubQuestionContext(
-        //                                        si,
-        //                                        resolveSubQuestionTopK(si, finalTopK)
-        //                                );
-        //                            } catch (Exception e) {
-        //                                log.error("子问题上下文构建失败，降级为空上下文，question：{}", si.subQuestion(), e);
-        //                                return new SubQuestionContext(si.subQuestion(), "", "", Map.of());
-        //                            }
-        //                        },
-        //                        ragContextExecutor
-        //                ))
-        //                .toList();
-        //        List<SubQuestionContext> contexts = tasks.stream()
-        //                .map(CompletableFuture::join)
-        //                .toList();
-        List<SubQuestionContext> contexts = subIntents.stream()
-                .map(si -> {
+        List<CompletableFuture<SubQuestionContext>> tasks = subIntents.stream()
+                .map(si -> CompletableFuture.supplyAsync(
+                        () -> {
                             try {
-                                return buildSubQuestionContext(si, resolveSubQuestionTopK(si, finalTopK));
+                                return buildSubQuestionContext(
+                                        si,
+                                        resolveSubQuestionTopK(si, finalTopK)
+                                );
                             } catch (Exception e) {
                                 log.error("子问题上下文构建失败，降级为空上下文，question：{}", si.subQuestion(), e);
                                 return new SubQuestionContext(si.subQuestion(), "", "", Map.of());
                             }
-                        }
-                ).toList();
+                        },
+                        ragContextExecutor
+                ))
+                .toList();
+        List<SubQuestionContext> contexts = tasks.stream()
+                .map(CompletableFuture::join)
+                .toList();
+        //        List<SubQuestionContext> contexts = subIntents.stream()
+        //                .map(si -> {
+        //                            try {
+        //                                return buildSubQuestionContext(si, resolveSubQuestionTopK(si, finalTopK));
+        //                            } catch (Exception e) {
+        //                                log.error("子问题上下文构建失败，降级为空上下文，question：{}", si.subQuestion(), e);
+        //                                return new SubQuestionContext(si.subQuestion(), "", "", Map.of());
+        //                            }
+        //                        }
+        //                ).toList();
 
         Map<String, List<RetrievedChunk>> mergedIntentChunks = new HashMap<>();
         for (SubQuestionContext context : contexts) {

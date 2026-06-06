@@ -172,33 +172,106 @@ const formatSourceLabel = (sourceType?: string | null) => {
   return "-";
 };
 
-const ProcessModeCell = ({ doc }: { doc: KnowledgeDocument }) => {
-  const mode = doc.processMode?.toLowerCase();
-  if (mode === "chunk") {
-    const detail = doc.chunkStrategy ? formatChunkStrategy(doc.chunkStrategy) : null;
-    const trigger = <span className="cursor-default text-sm">Chunk</span>;
-    if (!detail) return trigger;
-    return (
-      <TooltipProvider delayDuration={300}>
-        <Tooltip>
-          <TooltipTrigger asChild>{trigger}</TooltipTrigger>
-          <TooltipContent><p>策略：{detail}</p></TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
-    );
-  }
-  return <span className="text-muted-foreground/35 text-sm">-</span>;
+const normalizeStrategyValue = (value?: string | null) => {
+  return value?.trim().toLowerCase().replace(/-/g, "_") || "";
 };
 
-
 const formatChunkStrategy = (strategy?: string | null) => {
-  const normalized = strategy?.toLowerCase();
+  const normalized = normalizeStrategyValue(strategy);
   if (normalized === "fixed_size") return "固定大小";
-  if (normalized === "structure_aware") return "语义感知（Markdown友好）";
+  if (normalized === "structure_aware") return "结构感知（Markdown友好）";
   if (normalized === SPRING_AI_TOKEN_STRATEGY) return "Spring AI Token 分块";
   return strategy || "-";
 };
 
+const formatProcessMode = (mode?: string | null) => {
+  const normalized = normalizeStrategyValue(mode);
+  if (normalized === "chunk") return "分块处理";
+  return mode || "-";
+};
+
+const formatChunkStrategyLabel = (
+  strategy?: string | null,
+  strategies: ChunkStrategyOption[] = []
+) => {
+  const normalized = normalizeStrategyValue(strategy);
+  const matched = strategies.find((item) => normalizeStrategyValue(item.value) === normalized);
+  return matched?.label || formatChunkStrategy(strategy);
+};
+
+const formatChunkConfigSummary = (doc: KnowledgeDocument) => {
+  const config = parseChunkConfig(doc.chunkConfig);
+  const hasConfig = Object.keys(config).length > 0;
+  if (!hasConfig) return null;
+
+  const item = (label: string, key: string) => {
+    const value = config[key];
+    if (value === undefined || value === null || String(value).trim() === "") {
+      return null;
+    }
+    return `${label} ${formatConfigValue(value)}`;
+  };
+
+  const strategy = normalizeStrategyValue(doc.chunkStrategy);
+  if (strategy === "fixed_size") {
+    if (Number(config.chunkSize) === NO_CHUNK_VALUE) {
+      return "不分块";
+    }
+    return [item("块大小", "chunkSize"), item("重叠", "overlapSize")].filter(Boolean).join(" / ") || null;
+  }
+  if (strategy === SPRING_AI_TOKEN_STRATEGY) {
+    return [
+      item("块大小", "chunkSize"),
+      item("最小块字符数", "minChunkSizeChars"),
+      item("最大分块数", "maxNumChunks")
+    ].filter(Boolean).join(" / ") || null;
+  }
+  if (strategy === "structure_aware") {
+    return [
+      item("理想块大小", "targetChars"),
+      item("块上限", "maxChars"),
+      item("块下限", "minChars")
+    ].filter(Boolean).join(" / ") || null;
+  }
+  return null;
+};
+
+const ChunkStrategyCell = ({
+  doc,
+  strategies
+}: {
+  doc: KnowledgeDocument;
+  strategies: ChunkStrategyOption[];
+}) => {
+  const strategyLabel = doc.chunkStrategy
+    ? formatChunkStrategyLabel(doc.chunkStrategy, strategies)
+    : formatProcessMode(doc.processMode);
+  if (strategyLabel === "-") {
+    return <span className="text-muted-foreground/35 text-sm">-</span>;
+  }
+
+  const configSummary = formatChunkConfigSummary(doc);
+  const trigger = (
+    <span className="inline-flex max-w-[170px] cursor-default truncate rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700">
+      {strategyLabel}
+    </span>
+  );
+
+  return (
+    <TooltipProvider delayDuration={300}>
+      <Tooltip>
+        <TooltipTrigger asChild>{trigger}</TooltipTrigger>
+        <TooltipContent>
+          <div className="space-y-1">
+            <p>策略：{strategyLabel}</p>
+            <p>处理模式：{formatProcessMode(doc.processMode)}</p>
+            {configSummary ? <p>配置：{configSummary}</p> : null}
+          </div>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+};
 
 const FILE_TYPE_MAP: Record<string, { icon: typeof FileText; color: string }> = {
   pdf:         { icon: FileText, color: "text-red-500" },
@@ -239,6 +312,7 @@ export function KnowledgeDocumentsPage() {
   const [statusFilter, setStatusFilter] = useState<string | undefined>();
   const [keyword, setKeyword] = useState("");
   const [searchInput, setSearchInput] = useState("");
+  const [chunkStrategies, setChunkStrategies] = useState<ChunkStrategyOption[]>([]);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<KnowledgeDocument | null>(null);
   const [chunkTarget, setChunkTarget] = useState<KnowledgeDocument | null>(null);
@@ -354,6 +428,18 @@ export function KnowledgeDocumentsPage() {
   useEffect(() => {
     loadKnowledgeBase();
   }, [kbId]);
+
+  useEffect(() => {
+    let active = true;
+    getChunkStrategies()
+      .then((data) => {
+        if (active) setChunkStrategies(data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     loadDocuments();
@@ -675,7 +761,7 @@ export function KnowledgeDocumentsPage() {
                     <TableHead className="w-[110px]">状态</TableHead>
                     <TableHead className="w-[70px]">启用</TableHead>
                     <TableHead className="w-[80px]">分块数</TableHead>
-                    <TableHead className="w-[120px]">处理模式</TableHead>
+                    <TableHead className="w-[170px]">分块策略</TableHead>
                     <TableHead className="w-[170px]">更新时间</TableHead>
                     <TableHead className="w-[170px] text-left">操作</TableHead>
                   </TableRow>
@@ -760,7 +846,7 @@ export function KnowledgeDocumentsPage() {
                       )}
                     </TableCell>
                     <TableCell>
-                      <ProcessModeCell doc={doc} />
+                      <ChunkStrategyCell doc={doc} strategies={chunkStrategies} />
                     </TableCell>
                     <TableCell>
                       <RelativeTime value={doc.updateTime} updatedBy={doc.updatedBy} />

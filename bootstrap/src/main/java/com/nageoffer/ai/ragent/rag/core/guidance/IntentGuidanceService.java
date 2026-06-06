@@ -48,12 +48,12 @@ public class IntentGuidanceService {
         String prompt = buildPrompt(group.topicName(), group.ranked());
         return GuidanceDecision.prompt(prompt);
     }
-
+    // 筛选可能有歧义的意图组
     private AmbiguityGroup findAmbiguityGroup(String question, List<SubQuestionIntent> subIntents) {
         if (CollUtil.isEmpty(subIntents) || subIntents.size() != 1) {
             return null;
         }
-        // 过滤 KB 类型意图并限制最低分数
+        // 过滤出 KB 类型意图并限制最低分数
         List<NodeScore> candidates = filterCandidates(subIntents.get(0).nodeScores());
         if (candidates.size() < 2) {
             return null;

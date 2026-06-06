@@ -16,8 +16,8 @@ spring:
     driver-class-name: org.postgresql.Driver
     type: com.zaxxer.hikari.HikariDataSource
     username: postgres
-    password: postgres
-    url: jdbc:postgresql://127.0.0.1:5432/ragent?client_encoding=UTF8
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    url: jdbc:postgresql://hjan.xin:5432/ragent?client_encoding=UTF8
     hikari:
       connection-timeout: 5000
       idle-timeout: 600000
@@ -28,18 +28,18 @@ spring:
 
   data:
     redis:
-      host: 127.0.0.1
+      host: hjan.xin
       port: 6379
-      password: 123456
+      password: ${SPRING_DATA_REDIS_PASSWORD}
 
 rocketmq:
-  name-server: 127.0.0.1:9876
+  name-server: hjan.xin:9876
   producer:
     group: ragent-producer${unique-name:}_pg
     send-message-timeout: 2000
 
 milvus:
-  uri: http://localhost:19530
+  uri: http://hjan.xin:19530
 
 rag:
   vector:
@@ -86,7 +86,7 @@ rag:
   mcp:
     servers:
       - name: default
-        url: http://localhost:9099
+        url: http://hjan.xin:9099
 
   search:
     channels:
@@ -103,11 +103,6 @@ rag:
 
 ai:
   providers:
-    ollama:
-      url: http://localhost:11434
-      endpoints:
-        chat: /v1/chat/completions
-        embedding: /v1/embeddings
     bailian:
       url: https://dashscope.aliyuncs.com
       api-key: ${BAILIAN_API_KEY:}
@@ -131,11 +126,6 @@ ai:
       endpoints:
         chat: /v1/chat/completions
         embedding: /v1/embeddings
-    spring-ai-ollama:
-      url: http://localhost:11434
-      endpoints:
-        chat: /api/chat
-        embedding: /api/embed
 
   spring-ai:
     chat:
@@ -234,9 +224,9 @@ ai:
         priority: 100
 
 rustfs:
-  url: http://localhost:9000
+  url: http://hjan.xin:9000
   access-key-id: rustfsadmin
-  secret-access-key: rustfsadmin
+  secret-access-key: ${RUSTFS_SECRET_ACCESS_KEY}
 
 sa-token:
   token-name: Authorization

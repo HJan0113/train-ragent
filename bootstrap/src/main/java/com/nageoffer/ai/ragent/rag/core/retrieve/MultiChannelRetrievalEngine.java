@@ -76,22 +76,9 @@ public class MultiChannelRetrievalEngine {
         log.info("启用的检索通道：{}",
                 enabledChannels.stream().map(SearchChannel::getName).toList());
 
-//    TODO    List<CompletableFuture<SearchChannelResult>> futures = enabledChannels.stream()
-//                .map(channel -> CompletableFuture.supplyAsync(
-//                        () -> {
-//                            try {
-//                                log.info("执行检索通道：{}", channel.getName());
-//                                return channel.search(context);
-//                            } catch (Exception e) {
-//                                log.error("检索通道 {} 执行失败", channel.getName(), e);
-//                                return emptyResult(channel);
-//                            }
-//                        },
-//                        ragRetrievalExecutor
-//                ))
-//                .toList();
-        List<SearchChannelResult> results = enabledChannels.stream()
-                        .map(channel -> {
+        List<CompletableFuture<SearchChannelResult>> futures = enabledChannels.stream()
+                .map(channel -> CompletableFuture.supplyAsync(
+                        () -> {
                             try {
                                 log.info("执行检索通道：{}", channel.getName());
                                 return channel.search(context);
@@ -99,17 +86,30 @@ public class MultiChannelRetrievalEngine {
                                 log.error("检索通道 {} 执行失败", channel.getName(), e);
                                 return emptyResult(channel);
                             }
-                        }).toList();
+                        },
+                        ragRetrievalExecutor
+                ))
+                .toList();
+//        List<SearchChannelResult> results = enabledChannels.stream()
+//                        .map(channel -> {
+//                            try {
+//                                log.info("执行检索通道：{}", channel.getName());
+//                                return channel.search(context);
+//                            } catch (Exception e) {
+//                                log.error("检索通道 {} 执行失败", channel.getName(), e);
+//                                return emptyResult(channel);
+//                            }
+//                        }).toList();
 
         // 等待所有通道完成并统计
         int successCount = 0;
         int failureCount = 0;
         int totalChunks = 0;
 
-//        List<SearchChannelResult> results = futures.stream()
-//                .map(CompletableFuture::join)
-//                .filter(Objects::nonNull)
-//                .toList();
+        List<SearchChannelResult> results = futures.stream()
+                .map(CompletableFuture::join)
+                .filter(Objects::nonNull)
+                .toList();
 
         // 打印详细统计信息
         for (SearchChannelResult result : results) {

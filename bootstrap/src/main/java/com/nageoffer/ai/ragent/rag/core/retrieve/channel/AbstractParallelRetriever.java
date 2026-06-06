@@ -21,7 +21,6 @@ import java.util.concurrent.Executor;
  * - createRetrievalTask: 创建单个检索任务
  * - getTargetIdentifier: 获取目标标识（用于日志）
  * - getStatisticsName: 获取统计名称（用于日志）
- *
  * @param <T> 检索目标类型（如 NodeScore、String）
  */
 @Slf4j
@@ -35,83 +34,82 @@ public abstract class AbstractParallelRetriever<T> {
 
     /**
      * 并行检索模板方法
-     *
      * @param question 查询问题
      * @param targets  检索目标列表
      * @param topK     每个目标的 TopK
      * @return 合并后的检索结果
      */
-// TODO   public final List<RetrievedChunk> executeParallelRetrieval(String question,
-//                                                               List<T> targets,
-//                                                               int topK) {
-//        // 1. 创建 Future 列表
-//        record RetrievalFuture<T>(T target, CompletableFuture<List<RetrievedChunk>> future) {
-//        }
-//
-//        List<RetrievalFuture<T>> futures = targets.stream()
-//                .map(target -> {
-//                    CompletableFuture<List<RetrievedChunk>> future = CompletableFuture.supplyAsync(
-//                            () -> createRetrievalTask(question, target, topK),
-//                            executor
-//                    );
-//                    return new RetrievalFuture<>(target, future);
-//                })
-//                .toList();
-//
-//        // 2. 收集结果并统计成功/失败数
-//        List<RetrievedChunk> allChunks = new ArrayList<>();
-//        int successCount = 0;
-//        int failureCount = 0;
-//
-//        for (RetrievalFuture<T> future : futures) {
-//            try {
-//                List<RetrievedChunk> chunks = future.future.join();
-//                allChunks.addAll(chunks);
-//                successCount++;
-//            } catch (Exception e) {
-//                failureCount++;
-//                log.error("{} 获取检索结果失败 - 目标: {}", getStatisticsName(), getTargetIdentifier(future.target), e);
-//            }
-//        }
-//
-//        // 3. 打印统计日志
-//        log.info("{} 检索统计 - 总目标数: {}, 成功: {}, 失败: {}, 检索到 Chunk 总数: {}",
-//                getStatisticsName(), targets.size(), successCount, failureCount, allChunks.size());
-//
-//        return allChunks;
-//    }
     public final List<RetrievedChunk> executeParallelRetrieval(String question,
                                                                List<T> targets,
                                                                int topK) {
-        // 1. 【同步改造】直接遍历目标执行检索，移除 Future 封装
+        // 1. 创建 Future 列表
+        record RetrievalFuture<T>(T target, CompletableFuture<List<RetrievedChunk>> future) {
+        }
+
+        List<RetrievalFuture<T>> futures = targets.stream()
+                .map(target -> {
+                    CompletableFuture<List<RetrievedChunk>> future = CompletableFuture.supplyAsync(
+                            () -> createRetrievalTask(question, target, topK),
+                            executor
+                    );
+                    return new RetrievalFuture<>(target, future);
+                })
+                .toList();
+
+        // 2. 收集结果并统计成功/失败数
         List<RetrievedChunk> allChunks = new ArrayList<>();
         int successCount = 0;
         int failureCount = 0;
 
-        for (T target : targets) {
+        for (RetrievalFuture<T> future : futures) {
             try {
-                // 🔹 同步调用：直接执行检索任务（阻塞当前线程直到完成）
-                List<RetrievedChunk> chunks = createRetrievalTask(question, target, topK);
+                List<RetrievedChunk> chunks = future.future.join();
                 allChunks.addAll(chunks);
                 successCount++;
             } catch (Exception e) {
                 failureCount++;
-                // 🔹 日志完全保留：仅将 future.target 改为 target
-                log.error("{} 获取检索结果失败 - 目标: {}", getStatisticsName(), getTargetIdentifier(target), e);
+                log.error("{} 获取检索结果失败 - 目标: {}", getStatisticsName(), getTargetIdentifier(future.target), e);
             }
         }
 
-        // 2. 【完全保留】打印统计日志（格式/内容一字不改）
+        // 3. 打印统计日志
         log.info("{} 检索统计 - 总目标数: {}, 成功: {}, 失败: {}, 检索到 Chunk 总数: {}",
                 getStatisticsName(), targets.size(), successCount, failureCount, allChunks.size());
 
-        // 3. 【完全保留】返回结果
         return allChunks;
     }
+    //    public final List<RetrievedChunk> executeParallelRetrieval(String question,
+    //                                                               List<T> targets,
+    //                                                               int topK) {
+    //        // 1. 【同步改造】直接遍历目标执行检索，移除 Future 封装
+    //        List<RetrievedChunk> allChunks = new ArrayList<>();
+    //        int successCount = 0;
+    //        int failureCount = 0;
+    //
+    //        for (T target : targets) {
+    //            try {
+    //                // 🔹 同步调用：直接执行检索任务（阻塞当前线程直到完成）
+    //                List<RetrievedChunk> chunks = createRetrievalTask(question, target, topK);
+    //                allChunks.addAll(chunks);
+    //                successCount++;
+    //            } catch (Exception e) {
+    //                failureCount++;
+    //                // 🔹 日志完全保留：仅将 future.target 改为 target
+    //                log.error("{} 获取检索结果失败 - 目标: {}", getStatisticsName(), getTargetIdentifier(target), e);
+    //            }
+    //        }
+    //
+    //        // 2. 【完全保留】打印统计日志（格式/内容一字不改）
+    //        log.info("{} 检索统计 - 总目标数: {}, 成功: {}, 失败: {}, 检索到 Chunk 总数: {}",
+    //                getStatisticsName(), targets.size(), successCount, failureCount, allChunks.size());
+    //
+    //        // 3. 【完全保留】返回结果
+    //        return allChunks;
+    //    }
+
     /**
      * 创建单个检索任务（子类实现）
      * 注意：此方法内部应包含异常处理，失败时返回空列表
-     *
      * @param question 查询问题
      * @param target   检索目标
      * @param topK     TopK
@@ -121,7 +119,6 @@ public abstract class AbstractParallelRetriever<T> {
 
     /**
      * 获取目标标识（用于日志）
-     *
      * @param target 检索目标
      * @return 目标标识字符串
      */
@@ -129,7 +126,6 @@ public abstract class AbstractParallelRetriever<T> {
 
     /**
      * 获取统计名称（用于日志）
-     *
      * @return 统计名称，如 "意图检索"、"全局检索"
      */
     protected abstract String getStatisticsName();

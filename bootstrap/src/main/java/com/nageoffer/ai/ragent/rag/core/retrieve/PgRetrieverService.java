@@ -44,7 +44,7 @@ public class PgRetrieverService implements RetrieverService {
         );
         return query;
     }
-
+    // 归一化使向量长度为1
     private float[] normalize(float[] vector) {
         float norm = 0;
         for (float v : vector) {

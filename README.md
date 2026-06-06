@@ -191,7 +191,7 @@ train-ragent 用于承接这部分智能化能力，让课程资源和实训文�
 | 设计模式 | 应用场景 | 解决的问题 |
 | --- | --- | --- |
 | 策略模式 | `SearchChannel`、`PostProcessor`、`MCPToolExecutor` | 检索通道、后处理器、MCP 工具可插拔替换 |
-| 工厂模式 | `IntentTreeFactory`、`StreamCallbackFactory` | 复杂对象的创建逻辑集中管理 |
+| 工厂模式 | `StreamCallbackFactory` | 流式回调对象的创建逻辑集中管理 |
 | 注册表模式 | `MCPToolRegistry`、`IntentNodeRegistry` | 组件自动发现与注册，新增工具减少配置成本 |
 | 装饰器模式 | `ProbeBufferingCallback` | 在不修改原有回调的前提下增加首包探测能力 |
 | 责任链模式 | 后处理器链、模型降级链 | 多个处理步骤按顺序串联，灵活组合 |

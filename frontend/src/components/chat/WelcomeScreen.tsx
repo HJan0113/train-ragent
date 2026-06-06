@@ -17,21 +17,21 @@ const PRESET_ICONS = [BookOpen, Check, Lightbulb];
 
 const DEFAULT_PRESETS: PromptPreset[] = [
   {
-    title: "内容总结",
-    description: "提炼 3-5 条关键信息与行动点",
-    prompt: "请帮我总结以下内容，并列出3-5条要点：",
+    title: "实训任务怎么做",
+    description: "按课程资料梳理步骤与注意事项",
+    prompt: "我正在做【课程名】的【实验名】，请根据课程知识库说明实验目标、操作步骤和注意事项。",
     icon: BookOpen
   },
   {
-    title: "任务拆解",
-    description: "把目标拆成可执行步骤与优先级",
-    prompt: "请把下面需求拆解为步骤，并给出优先级和里程碑：",
+    title: "实训问题排查",
+    description: "根据报错、日志和命令给出排查顺序",
+    prompt: "我在实训环境中遇到以下问题，请先判断可能原因，再给出安全的排查步骤：",
     icon: Check
   },
   {
-    title: "灵感扩展",
-    description: "给出多个方案并比较优缺点",
-    prompt: "围绕以下主题给出5-8个方案，并注明优缺点：",
+    title: "提交要求核对",
+    description: "整理报告、截图、代码和验收要求",
+    prompt: "请根据课程资料帮我核对【实验名】的提交物、评分重点和容易遗漏的检查项。",
     icon: Lightbulb
   }
 ];
