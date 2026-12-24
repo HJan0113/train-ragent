@@ -20,7 +20,7 @@ public class MultiQuestionRewriteServiceTests {
 
     @Test
     public void shouldReturnRewriteAndSubQuestions() {
-        String question = "你好呀，淘宝和天猫数据安全怎么做的？";
+        String question = "Linux 和 Docker 实验分别需要提交哪些材料？";
 
         RewriteResult result = multiQuestionRewriteService.rewriteWithSplit(question);
 
@@ -32,8 +32,8 @@ public class MultiQuestionRewriteServiceTests {
         Assertions.assertNotNull(subs);
         Assertions.assertFalse(subs.isEmpty());
         Assertions.assertTrue(subs.stream().allMatch(s -> s != null && !s.isBlank()));
-        boolean hasTaobao = subs.stream().anyMatch(s -> s.contains("淘宝"));
-        boolean hasTmall = subs.stream().anyMatch(s -> s.contains("天猫"));
-        Assertions.assertTrue(hasTaobao && hasTmall, "期望子问题能覆盖并列主体：淘宝和天猫");
+        boolean hasLinux = subs.stream().anyMatch(s -> s.contains("Linux"));
+        boolean hasDocker = subs.stream().anyMatch(s -> s.contains("Docker"));
+        Assertions.assertTrue(hasLinux && hasDocker, "期望子问题能覆盖并列主体：Linux 和 Docker");
     }
 }

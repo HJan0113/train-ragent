@@ -29,7 +29,7 @@ public class IntentNodeDO {
     private String kbId;
 
     /**
-     * 业务唯一标识，如 group-hr / biz-oa-intro
+     * 业务唯一标识，如 train-linux-logs
      */
     private String intentCode;
 

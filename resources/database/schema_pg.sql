@@ -1,4 +1,4 @@
--- PostgreSQL Schema for Ragent
+-- 实训助教 PostgreSQL 表结构
 -- Converted from MySQL schema_table.sql
 
 -- Enable pgvector extension

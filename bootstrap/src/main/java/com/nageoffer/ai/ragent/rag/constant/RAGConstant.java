@@ -64,7 +64,7 @@ public class RAGConstant {
 
     /**
      * 系统对话提示词模板路径
-     * 定义企业知识助手「小码」的角色设定和对话规则，包括打招呼、自我介绍、问题分类处理等场景。模板通过 {@code {question}} 占位符接收用户问题。
+     * 定义实训助教的身份、答疑范围和资料不足时的响应规则。
      */
     public static final String CHAT_SYSTEM_PROMPT_PATH = "prompt/answer-chat-system.st";
 
@@ -90,7 +90,7 @@ public class RAGConstant {
      * 默认 RAG 问答提示词模板路径
      * 用于指导大模型基于检索到的文档内容进行准确回答，包含严格的事实性约束和链接处理规则
      */
-    public static final String RAG_ENTERPRISE_PROMPT_PATH = "prompt/answer-chat-kb.st";
+    public static final String RAG_KB_PROMPT_PATH = "prompt/answer-chat-kb.st";
 
     /**
      * MCP 工具参数提取提示词模板路径

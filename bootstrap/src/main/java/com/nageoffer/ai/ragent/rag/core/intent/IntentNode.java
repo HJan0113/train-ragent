@@ -13,8 +13,7 @@ import java.util.List;
 public class IntentNode {
 
     /**
-     * 唯一标识，如：
-     * - "group" / "group-hr" / "biz-oa-intro" / "middleware-redis"
+     * 唯一标识，如 train-linux-logs
      */
     private String id;
 
@@ -24,7 +23,7 @@ public class IntentNode {
     private String kbId;
 
     /**
-     * 展示名称，如「人事」「OA系统」「数据安全」
+     * 展示名称，如「日志排查」
      */
     private String name;
 
@@ -64,7 +63,7 @@ public class IntentNode {
     private float[] embedding = null;
 
     /**
-     * 仅用于排查/打印的全路径，如「集团信息化 > 人事」
+     * 仅用于排查/打印的全路径，如「课程实训 > Linux 运维 > 日志排查」
      */
     @Builder.Default
     private String fullPath = "";

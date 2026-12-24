@@ -85,7 +85,7 @@ public class WeatherMcpExecutor {
 
         return Tool.builder()
                 .name(TOOL_ID)
-                .description("查询城市天气信息，支持查看当前实时天气和未来多天天气预报，包含温度、湿度、风力、天气状况等信息")
+                .description("实训演示：生成指定城市的模拟天气和预报。查询实际天气请使用 weather_realtime_query。")
                 .inputSchema(inputSchema)
                 .build();
     }

@@ -206,8 +206,7 @@ public class DefaultIntentClassifier implements IntentClassifier, IntentNodeRegi
      * 构造给 LLM 的 Prompt：
      * - 列出所有【叶子节点】的 id / 路径 / 描述 / 示例问题
      * - 要求 LLM 只在这些 id 中选择，输出 JSON 数组：[{"id": "...", "score": 0.9, "reason": "..."}]
-     * - 特别强调：如果问题里只提到 "OA系统"，不要选 "保险系统" 的分类
-     * - 如果存在 MCP 类型节点，使用增强版 Prompt 并添加 type/toolId 标识
+     * - 为 MCP 节点标注工具类型和工具 ID
      */
     private String buildPrompt(List<IntentNode> leafNodes) {
         StringBuilder sb = new StringBuilder();
@@ -217,7 +216,6 @@ public class DefaultIntentClassifier implements IntentClassifier, IntentNodeRegi
             sb.append("  path=").append(node.getFullPath()).append("\n");
             sb.append("  description=").append(node.getDescription()).append("\n");
 
-            // 添加节点类型标识（V3 Enterprise 支持 MCP）
             if (node.isMCP()) {
                 sb.append("  type=MCP\n");
                 if (node.getMcpToolId() != null) {
@@ -303,9 +301,9 @@ public class DefaultIntentClassifier implements IntentClassifier, IntentNodeRegi
 
     /**
      * 填充 fullPath 字段，效果类似：
-     * - 集团信息化
-     * - 集团信息化 > 人事
-     * - 业务系统 > OA系统 > 系统介绍
+     * - 课程实训
+     * - 课程实训 > Linux 运维
+     * - 课程实训 > Linux 运维 > 日志排查
      */
     private void fillFullPath(List<IntentNode> nodes, IntentNode parent) {
         if (nodes == null) return;

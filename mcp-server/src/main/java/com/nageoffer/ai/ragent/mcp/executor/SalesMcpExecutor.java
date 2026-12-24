@@ -95,7 +95,7 @@ public class SalesMcpExecutor {
 
         return Tool.builder()
                 .name(TOOL_ID)
-                .description("查询软件销售数据，支持按地区、时间、产品、销售人员等维度筛选，支持汇总统计、排名、明细列表等多种查询")
+                .description("实训演示：查询模拟销售数据，支持按地区、时间、产品、销售人员筛选，提供汇总、排名、明细和趋势。")
                 .inputSchema(inputSchema)
                 .build();
     }

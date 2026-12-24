@@ -12,17 +12,17 @@ import lombok.RequiredArgsConstructor;
 public enum IntentLevel {
 
     /**
-     * 顶层：集团信息化 / 业务系统 / 中间件环境信息
+     * 顶层：课程实训 / 平台操作
      */
     DOMAIN(0),
 
     /**
-     * 第二层：人事 / 行政 / OA系统 / Redis ...
+     * 第二层：Linux 运维 / 数据库建模
      */
     CATEGORY(1),
 
     /**
-     * 第三层：更具体的 Topic，如 系统介绍 / 数据安全 / 架构设计
+     * 第三层：日志排查 / SQL 查询
      */
     TOPIC(2);
 

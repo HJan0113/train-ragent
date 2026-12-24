@@ -157,7 +157,7 @@ export function CreateKnowledgeBaseDialog({
                 <FormItem>
                   <FormLabel>知识库名称</FormLabel>
                   <FormControl>
-                    <Input placeholder="例如：产品文档库" {...field} />
+                    <Input placeholder="例如：Linux 运维实训" {...field} />
                   </FormControl>
                   <FormDescription>
                     为知识库起一个易于识别的名称
@@ -217,7 +217,7 @@ export function CreateKnowledgeBaseDialog({
                 <FormItem>
                   <FormLabel>Collection名称</FormLabel>
                   <FormControl>
-                    <Input placeholder="例如：productdocs" {...field} />
+                    <Input placeholder="例如：linuxlab" {...field} />
                   </FormControl>
                   <FormDescription>
                     只能包含小写英文字母和数字

@@ -357,7 +357,7 @@ export function IntentEditPage() {
                     <FormItem>
                       <FormLabel>节点名称</FormLabel>
                       <FormControl>
-                        <Input placeholder="例如：OA系统" {...field} />
+                        <Input placeholder="例如：云端实训环境" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -480,7 +480,7 @@ export function IntentEditPage() {
                     <FormItem>
                       <FormLabel>MCP 工具ID（必填）</FormLabel>
                       <FormControl>
-                        <Input placeholder="例如：sales_query" {...field} />
+                        <Input placeholder="例如：lab_environment_status" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

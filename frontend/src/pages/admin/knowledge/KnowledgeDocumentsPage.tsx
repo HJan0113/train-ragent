@@ -1723,7 +1723,7 @@ function UploadDialog({ open, onOpenChange, onSubmit }: UploadDialogProps) {
                     <FormLabel>来源地址</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="https://raw.githubusercontent.com/bytedance/deer-flow/main/docs/API.md"
+                        placeholder="https://example.edu.cn/courses/linux/guide.md"
                         {...field}
                       />
                     </FormControl>

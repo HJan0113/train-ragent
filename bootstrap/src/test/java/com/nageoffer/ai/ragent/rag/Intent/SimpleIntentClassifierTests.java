@@ -1,20 +1,30 @@
 package com.nageoffer.ai.ragent.rag.Intent;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.nageoffer.ai.ragent.infra.chat.LLMService;
+import com.nageoffer.ai.ragent.framework.convention.ChatMessage;
+import com.nageoffer.ai.ragent.framework.convention.ChatRequest;
+import com.nageoffer.ai.ragent.infra.util.LLMResponseCleaner;
+import com.nageoffer.ai.ragent.rag.constant.RAGConstant;
+import com.nageoffer.ai.ragent.rag.core.prompt.PromptTemplateLoader;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.stream.Collectors;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @Slf4j
 @SpringBootTest
@@ -22,96 +32,33 @@ import java.util.stream.Collectors;
 public class SimpleIntentClassifierTests {
 
     private final LLMService llmService;
+    private final PromptTemplateLoader templateLoader;
 
     private final Gson gson = new Gson();
 
     @Test
     public void intentClassifier() {
-        String question = "Mac电脑打印机怎么连？";
-        String prompt = buildIntentPrompt(question);
-
-        long start = System.nanoTime();
-        String chat = llmService.chat(prompt);
-        long end = System.nanoTime();
-
-        System.out.println(chat);
-        System.out.println("Total time: " + ((end - start) / 1_000_000.0) + " ms");
-    }
-
-    private String buildIntentPrompt(String question) {
-        return """
-                你是一个企业内部知识库 RAG 系统中的【意图识别模块】。
-                你的任务是：根据用户提出的问题，判断该问题属于哪一类业务意图，
-                并给出推荐的集合名称和元数据过滤条件，以便向量数据库检索。
-                
-                请特别注意：
-                1. 需要支持【模糊问法和同义词】，例如：
-                   - “上班时间”“几点上班”“每天要工作多久” → 归类为 ATTENDANCE（考勤/工作时间）
-                   - “能不能多休几天”“休假怎么安排” → ATTENDANCE
-                   - “发工资时间”“年终奖怎么算”“涨工资流程” → COMPENSATION
-                   - “面试流程是怎样的”“校招社招流程”“投递简历后会怎样” → RECRUITMENT
-                   - “VPN 连接”“企业邮箱”“打印机连不上网” → IT_SUPPORT
-                   - “员工手册里关于xxx的规定”“违纪怎么处理” → POLICY
-                2. 用户问题可能同时涉及多个内容时，选择【对用户当前核心问题最重要】的那个意图作为主意图。
-                3. 如果无法明显归类，使用 GENERAL。
-                
-                请从下面这些意图中选择一个作为主意图（intent）：
-                - RECRUITMENT: 招聘、校招、社招、面试流程等
-                - COMPENSATION: 薪资、年终奖、福利、调薪、绩效等
-                - ATTENDANCE: 工作时间、上班时间、请假、考勤、加班、调休等
-                - POLICY: 一般公司制度、规章、行为规范等
-                - IT_SUPPORT: VPN、邮箱、打印机、网络、账号密码等 IT 使用问题
-                - GENERAL: 无法归类或属于以上多种的综合问题
-                
-                同时，你需要给出：
-                - 对应的推荐向量集合（collectionName），例如：
-                  - 大部分人事/制度类问题：rag_hr_collection
-                  - IT 支持类问题：rag_it_collection
-                - 可选的元数据过滤条件（filterExpr），用于 Milvus expr，
-                  例如：biz_type in ["ATTENDANCE","WORKING_HOURS"]
-                
-                【输出格式要求（非常重要）】：
-                1. 只输出一个 JSON 对象，不要包含任何多余文字。
-                2. JSON 字段包括：
-                   - intent: 字符串，取值为 ["RECRUITMENT","COMPENSATION","ATTENDANCE","POLICY","IT_SUPPORT","GENERAL"] 之一
-                   - collectionName: 字符串，向量集合名称，如 "rag_hr_collection" 或 "rag_it_collection"
-                   - filterExpr: 字符串或 null，Milvus 的 expr 过滤条件，如 "biz_type in [\\"ATTENDANCE\\"]"
-                   - confidence: 0 到 1 之间的小数，表示你对该分类的信心度
-                   - reason: 字符串，简要说明你这样分类的理由
-                
-                示例输出：
-                {
-                  "intent": "ATTENDANCE",
-                  "collectionName": "rag_hr_collection",
-                  "filterExpr": "biz_type in [\\"ATTENDANCE\\",\\"WORKING_HOURS\\"]",
-                  "confidence": 0.92,
-                  "reason": "问题询问工作时间和加班制度，属于考勤与工作时间相关"
-                }
-                
-                现在开始，请根据下方【用户问题】进行判断，并严格按上述 JSON 格式输出。
-                
-                【用户问题】
-                %s
-                """.formatted(question);
+        String question = "我的云端实训环境一直显示启动中，应该怎么办？";
+        String categories = Arrays.stream(Category.values())
+                .map(category -> "- id=" + category.name() + "\n  description=" + category.description)
+                .collect(Collectors.joining("\n"));
+        String prompt = templateLoader.render(RAGConstant.INTENT_CLASSIFIER_PROMPT_PATH,
+                Map.of("intent_list", categories));
+        ChatRequest request = ChatRequest.builder()
+                .messages(List.of(ChatMessage.system(prompt), ChatMessage.user(question)))
+                .thinking(false)
+                .build();
+        String response = LLMResponseCleaner.stripMarkdownCodeFence(llmService.chat(request));
+        JsonArray result = gson.fromJson(response, JsonArray.class);
+        assertEquals("ENVIRONMENT", result.get(0).getAsJsonObject().get("id").getAsString());
     }
 
     @Test
-    public void multiExpertIntentClassifier() throws Exception {
-        // String question = "加班到凌晨，第二天可以几点到？";
-        String question = "早上九点十分打卡，有什么处罚？";
-
-        List<Category> categories = List.of(
-                Category.RECRUITMENT,
-                Category.COMPENSATION,
-                Category.ATTENDANCE,
-                Category.POLICY,
-                Category.IT_SUPPORT,
-                Category.GENERAL
-        );
+    public void multiExpertIntentClassifier() {
+        String question = "实验报告晚交一天会扣多少分？";
+        List<Category> categories = List.of(Category.values());
 
         ExecutorService executor = Executors.newFixedThreadPool(categories.size());
-
-        long start = System.nanoTime();
 
         List<CompletableFuture<CategoryScore>> futures = categories.stream()
                 .map(cat -> CompletableFuture.supplyAsync(
@@ -119,38 +66,23 @@ public class SimpleIntentClassifierTests {
                         executor))
                 .toList();
 
-        // 等待全部完成
         List<CategoryScore> scores = futures.stream()
                 .map(CompletableFuture::join)
                 .toList();
 
-        long end = System.nanoTime();
         executor.shutdown();
 
-        System.out.println("Question: " + question);
-        scores.forEach(cs -> {
-            System.out.println("[" + cs.category().code() + "] score = " + cs.score()
-                    + ", reason = " + cs.reason());
-        });
-
-        // 选出最高分分类
         CategoryScore best = scores.stream()
                 .max(Comparator.comparingDouble(CategoryScore::score))
                 .orElseThrow();
 
-        System.out.println(">>> BEST INTENT = " + best.category().code()
-                + " (score=" + best.score() + ")");
-        System.out.println("Total time (parallel): " + ((end - start) / 1_000_000.0) + " ms");
+        assertEquals(Category.GRADING, best.category());
     }
 
     private CategoryScore scoreCategory(Category category, String question) {
         String prompt = buildCategoryScorePrompt(category, question);
 
-        // 这里用简单版 chat(String)，也可以用 ChatRequest
-        String resp = llmService.chat(prompt);
-
-        // 期望返回：
-        // {"score":0.95,"reason":"问题是 Mac 打印机连接，属于 IT 支持场景"}
+        String resp = LLMResponseCleaner.stripMarkdownCodeFence(llmService.chat(prompt));
         try {
             JsonObject obj = gson.fromJson(resp, JsonObject.class);
             double score = obj.get("score").getAsDouble();
@@ -159,19 +91,19 @@ public class SimpleIntentClassifierTests {
                     : "";
             return new CategoryScore(category, score, reason, resp);
         } catch (Exception e) {
-            log.warn("parse category score failed, category={}, resp={}", category.code(), resp, e);
+            log.warn("parse category score failed, category={}, resp={}", category.name(), resp, e);
             // 解析失败当 0 分
             return new CategoryScore(category, 0.0, "parse_failed", resp);
         }
     }
 
     private String buildCategoryScorePrompt(Category category, String question) {
-        String joinedExamples = category.examples().stream()
+        String joinedExamples = category.examples.stream()
                 .map(ex -> "- " + ex)
                 .collect(Collectors.joining("\n"));
 
         return """
-                你是一个企业内部知识库 RAG 系统中的【意图评分模块】。
+                你是一个高校实训知识库 RAG 系统中的【意图评分模块】。
                 现在你只负责判断：当前这个“用户问题”，和下面这个【单一分类】是否属于同一类问题。
                 
                 请根据分类的说明和典型问题示例，判断该用户问题与该分类的相关度，并打一个 0~1 的分数。
@@ -183,7 +115,7 @@ public class SimpleIntentClassifierTests {
                 - 0.8~1.0：高度相关，几乎可以认为就是这个分类的问题
                 
                 请注意：
-                - 需要支持模糊问法和同义表达（例如“上班时间”“几点打卡”“每天工作多久”，都归入考勤/工作时间类）。
+                - 需要支持模糊问法和同义表达（例如“评分办法”“怎么给分”“扣多少分”，都归入评分规则类）。
                 - 不需要和其他分类比较，只评估「当前分类 vs 当前问题」这一对的相关度。
                 
                 【当前分类】
@@ -205,98 +137,30 @@ public class SimpleIntentClassifierTests {
                 示例输出：
                 {
                   "score": 0.93,
-                  "reason": "问题是关于 Mac 打印机连接，和 IT 支持类非常接近"
+                  "reason": "问题询问如何构建镜像，与实验操作步骤高度相关"
                 }
                 """
                 .formatted(
-                        category.code(),
-                        category.description(),
+                        category.name(),
+                        category.description,
                         joinedExamples,
                         question
                 );
     }
 
     private enum Category {
-        RECRUITMENT(
-                "RECRUITMENT",
-                "招聘、校招、社招、面试流程、笔试测评等相关问题",
-                List.of(
-                        "社招 Java 开发的面试流程是怎样的？",
-                        "校招网申投递后，一般多久会出面试通知？",
-                        "技术一面和二面的侧重点有什么区别？",
-                        "面试通过后，多久会发 offer ？"
-                )
-        ),
-        COMPENSATION(
-                "COMPENSATION",
-                "薪资、工资结构、年终奖、调薪、绩效、福利相关问题",
-                List.of(
-                        "公司的年终奖是怎么发的？",
-                        "试用期工资和转正后一样吗？",
-                        "多久会有一次调薪机会？",
-                        "五险一金的缴纳比例是多少？"
-                )
-        ),
-        ATTENDANCE(
-                "ATTENDANCE",
-                "工作时间、上班下班时间、加班、调休、请假、考勤打卡相关问题",
-                List.of(
-                        "正常的上班时间是几点到几点？",
-                        "加班有没有加班费或者调休？",
-                        "年假怎么申请？",
-                        "忘记打卡了应该怎么办？"
-                )
-        ),
-        POLICY(
-                "POLICY",
-                "公司规章制度、员工手册、违纪处理、行为规范等综合制度类问题",
-                List.of(
-                        "试用期内的离职需要提前多久申请？",
-                        "公司对保密义务有什么要求？",
-                        "员工违反纪律会怎么处理？",
-                        "离职流程是怎样的？"
-                )
-        ),
-        IT_SUPPORT(
-                "IT_SUPPORT",
-                "VPN、企业邮箱、办公软件、网络、打印机、电脑账号密码等 IT 使用问题",
-                List.of(
-                        "Mac 电脑怎么连接公司打印机？",
-                        "企业邮箱在手机上怎么配置？",
-                        "公司 VPN 连不上怎么办？",
-                        "Windows 电脑开不了机应该找谁？"
-                )
-        ),
-        GENERAL(
-                "GENERAL",
-                "无法明显归类到以上任何一类、或者是非常宽泛的综合问题",
-                List.of(
-                        "公司大致是做什么业务的？",
-                        "能介绍一下公司的整体情况吗？",
-                        "新人入职有什么需要注意的吗？"
-                )
-        );
+        GUIDE("实验步骤、命令和操作方法", List.of("如何构建 Docker 镜像？", "怎样查看 Linux 服务日志？")),
+        GRADING("评分标准、扣分规则和过程评价", List.of("迟交报告如何计分？", "过程分占多少？")),
+        SUBMISSION("提交材料、格式和截止时间", List.of("报告要附哪些截图？", "作业什么时候截止？")),
+        ENVIRONMENT("云端实训环境的启动、连接和故障处理", List.of("怎么进入云端终端？", "实训环境无法启动怎么办？")),
+        GENERAL("其他问题", List.of("你可以提供哪些帮助？"));
 
-        private final String code;
         private final String description;
         private final List<String> examples;
 
-        Category(String code, String description, List<String> examples) {
-            this.code = code;
+        Category(String description, List<String> examples) {
             this.description = description;
             this.examples = examples;
-        }
-
-        public String code() {
-            return code;
-        }
-
-        public String description() {
-            return description;
-        }
-
-        public List<String> examples() {
-            return examples;
         }
     }
 

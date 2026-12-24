@@ -6,7 +6,7 @@ package com.nageoffer.ai.ragent.rag.core.prompt;
 public enum PromptScene {
 
     /**
-     * 仅命中知识库检索，使用企业知识库专用提示词模板
+     * 仅命中知识库检索，使用课程知识库问答模板
      */
     KB_ONLY,
 

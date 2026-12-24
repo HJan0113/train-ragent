@@ -128,7 +128,7 @@ public class TicketMcpExecutor {
 
         return Tool.builder()
                 .name(TOOL_ID)
-                .description("查询客户技术支持工单数据，支持按地区、状态、优先级、产品、客户等维度筛选，支持汇总概览、工单列表、统计分析等多种查询")
+                .description("实训演示：查询模拟技术支持工单，支持按地区、状态、优先级、产品、客户筛选，提供汇总、列表和统计。")
                 .inputSchema(inputSchema)
                 .build();
     }

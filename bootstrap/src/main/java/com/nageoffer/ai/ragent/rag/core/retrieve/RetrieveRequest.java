@@ -10,7 +10,7 @@ import java.util.Map;
 /**
  * 向量检索请求参数：
  * - 支持基础 query + topK
- * - 支持指定 Milvus collectionName
+ * - 指定目标知识库的向量集合
  * - 支持简单的 metadata 等值过滤（扩展用）
  */
 @Data
@@ -31,9 +31,7 @@ public class RetrieveRequest {
     private int topK = 5;
 
     /**
-     * 目标向量集合名称：
-     * - 为空时走默认 Collection
-     * - 非空时按指定 Collection 检索
+     * 目标向量集合名称，PostgreSQL 检索通过该值筛选知识库
      */
     private String collectionName;
 
@@ -44,7 +42,7 @@ public class RetrieveRequest {
      * 实现层可以根据 Map 自动拼接 Milvus Expr（AND 连接）。
      * <p>
      * 例如：
-     * {"biz_type": "ATTENDANCE", "env": "TEST"}
+     * {"course": "linux", "topic": "logs"}
      */
     private Map<String, Object> metadataFilters;
 }

@@ -36,7 +36,7 @@ public interface RetrieverService {
      * - 返回命中文档 Chunk 的列表，已按相似度倒序排序
      * <p>
      * 示例：
-     * retrieve("请介绍入职流程", 3)
+     * retrieve("如何查看容器启动日志？", 3)
      *
      * @param query 用户自然语言问题
      * @param topK  返回的命中数量
